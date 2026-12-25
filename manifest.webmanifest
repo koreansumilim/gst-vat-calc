@@ -1,0 +1,17 @@
+{
+  "name": "TaxTally — Global GST & VAT Calculator",
+  "short_name": "TaxTally",
+  "description": "Add or remove GST/VAT with country presets (UK, Germany, France, Spain, Australia, New Zealand, Canada, Singapore, Japan), a multi-line invoice builder with CSV export, and a reverse charge reference.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF9F1",
+  "theme_color": "#FFF9F1",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

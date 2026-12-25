@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFF9F1">
+  <title>Global GST &amp; VAT Calculator — Add or Remove Tax + Invoice Builder | TaxTally</title>
+  <meta name="description" content="Free global GST &amp; VAT calculator: add tax (net to gross) or remove tax (gross to net) with 2026–2027 country presets for the UK, Germany, France, Spain, Australia, New Zealand, Canada, Singapore and Japan — or any custom rate. Build a multi-line invoice with taxable/exempt lines, copy the summary or download CSV, and check the B2B reverse charge reference.">
+  <meta name="keywords" content="gst calculator, vat calculator, add vat calculator, remove vat calculator, reverse vat calculator, gst inclusive gst exclusive calculator, uk vat calculator, german vat calculator, france tva calculator, spain iva calculator, australia gst calculator, new zealand gst calculator, canada gst hst calculator, singapore gst calculator, japan consumption tax calculator, invoice tax calculator, vat invoice builder, reverse charge invoice, TaxTally">
+  <meta name="author" content="TaxTally">
+  <meta name="robots" content="index, follow">
+  <meta name="google-site-verification" content="mgAqCzNkf-Hafx-MFRhesnmiX5JUXHTx2pTtI01GIb0" />
+  <link rel="canonical" href="https://koreansumilim.github.io/gst-vat-calc/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TaxTally — Global GST &amp; VAT Calculator">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Global GST &amp; VAT Calculator — Add / Remove Tax + Invoice Builder | TaxTally">
+  <meta property="og:description" content="Add or remove GST/VAT in a click with 2026–2027 country presets, build a multi-line invoice with taxable/exempt lines, copy the summary or download CSV — free, no signup.">
+  <meta property="og:url" content="https://koreansumilim.github.io/gst-vat-calc/">
+  <meta property="og:image" content="https://koreansumilim.github.io/gst-vat-calc/previews/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="TaxTally — Global GST and VAT Calculator with invoice builder">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Global GST &amp; VAT Calculator — TaxTally">
+  <meta name="twitter:description" content="Add tax or remove tax with UK, DE, FR, ES, AU, NZ, CA, SG and JP presets — plus a multi-line invoice builder with CSV export.">
+  <meta name="twitter:image" content="https://koreansumilim.github.io/gst-vat-calc/previews/og.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "TaxTally — Global GST & VAT Calculator",
+    "url": "https://koreansumilim.github.io/gst-vat-calc/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Global GST and VAT calculator that adds or removes tax using 2026–2027 country presets (UK, Germany, France, Spain, Australia, New Zealand, Canada, Singapore, Japan) or a custom rate, with a multi-line invoice builder, CSV export and a B2B reverse charge reference.",
+    "featureList": [
+      "Add tax (net → gross) and remove tax (gross → net) in one toggle",
+      "Country presets with standard, reduced and zero rates verified December 26, 2026",
+      "Custom tax rate input (0–100%) and currency symbol per preset",
+      "Multi-line invoice builder with quantity, unit price and taxable/exempt toggle, saved in localStorage",
+      "Copy invoice summary and download CSV",
+      "Canada GST/HST/PST provincial combinations and Japan's 1% food rate from April 1, 2027",
+      "B2B reverse charge reference and invoice note"
+    ]
+  }
+  </script>
+  <script type="application/ld+json" id="faqJsonLd">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I add GST/VAT to a price?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply the net (pre-tax) price by the rate and add it: tax = net × rate ÷ 100, gross = net + tax. For example, £100 plus 20% UK VAT is £20 VAT and a £120 gross price. TaxTally’s Add tax mode does this as you type and rounds the tax to the cent."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I remove GST/VAT from a gross price?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the gross price by 1 + rate ÷ 100 to get the net price, then subtract: net = gross ÷ (1 + rate ÷ 100), tax = gross − net. £120 including 20% VAT is £120 ÷ 1.20 = £100 net and £20 VAT. Don’t subtract 20% of the gross price — that would give £96, not £100."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I remove the 15% New Zealand GST or the 10% Australian GST?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The same formula works: divide by 1.15 for 15% NZ GST (the GST inside the price is price × 3 ÷ 23) and by 1.10 for 10% Australian GST (one-eleventh of the GST-inclusive price). Pick New Zealand or Australia in the country preset, switch to Remove tax, and type the price on the shelf."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which countries and rates does TaxTally include?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nine jurisdictions: United Kingdom VAT 20% / 5% / 0%; Germany 19% / 7%; France TVA 20% / 10% / 5.5% / 2.1%; Spain IVA 21% / 10% / 4%; Australia GST 10%; New Zealand GST 15%; Canada federal GST 5% plus provincial HST/PST combinations (for example 13% Ontario HST and 14% Nova Scotia HST); Singapore GST 9%; and Japan consumption tax 10% / 8% / 1%. You can also type any custom rate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Canadian GST/HST work by province?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Canada charges a 5% federal GST. Participating provinces replace it with a Harmonized Sales Tax: Ontario 13%, Nova Scotia 14% (since 1 April 2025), and New Brunswick, Newfoundland & Labrador and Prince Edward Island 15%. British Columbia and Manitoba add 7% PST, Saskatchewan 6% PST and Quebec 9.975% QST on top of the 5% GST — the same as combined rates of 12%, 11% and 14.975%. Alberta, Yukon, the Northwest Territories and Nunavut charge only the 5% GST."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the 1% Japanese food tax rate from April 2027?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Japan passed a law on 14 December 2026 that cuts the consumption tax on food and beverages to 1% (0.78% national plus 0.22% local) for two years, from 1 April 2027 to 31 March 2029. The scope matches today’s 8% reduced-rate food and beverage items, excluding alcohol and dining out; weekly subscription newspapers stay at 8%, and dining out and alcohol at 10%. TaxTally lists the 1% rate as a Japan preset."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a reverse charge invoice (B2B)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For certain business-to-business supplies — typically cross-border services bought by a VAT-registered business — the supplier does not charge VAT/GST. Instead, the buyer accounts for the tax on its own return and usually reclaims it as input tax, so no tax changes hands. The supplier’s invoice shows 0% and adds a note such as “Reverse charge: VAT/GST to be accounted for by the recipient.” Rules differ by country; see the reverse charge reference above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Singapore GST still 9%?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Singapore raised GST from 8% to 9% on 1 January 2024, and 9% is still the prevailing rate in December 2026. Exports and qualifying international services can be zero-rated, while financial services and residential property are exempt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is it called VAT in Europe and GST elsewhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They are the same kind of tax — a multi-stage tax on consumption collected by registered businesses and passed on to the final customer, with credit for tax paid on business inputs. European countries call it value added tax (VAT, TVA, IVA, USt), while Australia, New Zealand, Canada, Singapore and Japan use goods and services tax (GST) or consumption tax."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does TaxTally round the tax, and is my data private?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tax is rounded to the cent per line and the rounded lines are added together, which is how most invoices are prepared. Every calculation runs in your browser: the invoice and settings are saved only to this device’s localStorage and nothing is sent to a server. Results are estimates for planning — not tax or legal advice."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#calc">Skip to the calculator</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="TaxTally — back to top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="34" height="34" focusable="false"><rect width="64" height="64" rx="16" fill="#F3A08A"/><rect x="17" y="12" width="30" height="40" rx="4" fill="#FFFDF8"/><path d="M17 46l5-4 5 4 5-4 5 4 5-4 2 1.6V50a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2z" fill="#FFFDF8"/><rect x="23" y="20" width="18" height="3" rx="1.5" fill="#E8795E"/><rect x="23" y="27" width="12" height="2.6" rx="1.3" fill="#A8DAD0"/><rect x="23" y="33" width="16" height="2.6" rx="1.3" fill="#D3C2F0"/><circle cx="44" cy="44" r="9" fill="#3E8F82"/><path d="M40 44.2l2.8 2.8 5.2-5.6" fill="none" stroke="#FFFDF8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">TaxTally</span>
+          <span class="brand-tag">GST · VAT calculator</span>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="Page sections">
+        <a href="#calc">Calculator</a>
+        <a href="#invoice">Invoice</a>
+        <a href="#rates">Rates</a>
+        <a href="#reverse-charge">Reverse charge</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <span class="verified-pill"><span aria-hidden="true">✓</span> Rates verified Dec 26, 2026</span>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="hero-kicker">GLOBAL GST &amp; VAT CALCULATOR</p>
+      <h1 id="hero-title">Add or remove <em>GST / VAT</em> in a click — then make the invoice.</h1>
+      <p class="hero-sub">Country presets for the UK, Germany, France, Spain, Australia, New Zealand, Canada, Singapore and Japan — or type any rate. See net, tax and gross both ways, then build a multi-line invoice that stays in your browser.</p>
+      <ul class="hero-chips" aria-label="Example tax rates">
+        <li class="hc hc-coral"><b>20%</b> UK VAT</li>
+        <li class="hc hc-teal"><b>19%</b> DE VAT</li>
+        <li class="hc hc-lilac"><b>20%</b> FR TVA</li>
+        <li class="hc hc-butter"><b>21%</b> ES IVA</li>
+        <li class="hc hc-teal"><b>10%</b> AU GST</li>
+        <li class="hc hc-coral"><b>15%</b> NZ GST</li>
+        <li class="hc hc-lilac"><b>5–15%</b> CA GST/HST</li>
+        <li class="hc hc-butter"><b>9%</b> SG GST</li>
+        <li class="hc hc-teal"><b>10%</b> JP tax</li>
+      </ul>
+    </section>
+
+    <section id="calc" class="calc-grid" aria-labelledby="calc-title">
+      <div class="card calc-card">
+        <div class="card-head">
+          <p class="card-step">Step 1 · quick calculator</p>
+          <h2 id="calc-title">Add tax or remove tax</h2>
+        </div>
+
+        <div class="mode-toggle" role="group" aria-label="Calculation mode">
+          <button type="button" class="mode-btn is-active" id="modeAdd" data-mode="add" aria-pressed="true">Add tax <span>net → gross</span></button>
+          <button type="button" class="mode-btn" id="modeRemove" data-mode="remove" aria-pressed="false">Remove tax <span>gross → net</span></button>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="countrySelect">Country &amp; tax preset</label>
+          <select id="countrySelect" class="input select">
+            <option value="uk" selected>🇬🇧 United Kingdom — VAT</option>
+            <option value="de">🇩🇪 Germany — VAT (USt)</option>
+            <option value="fr">🇫🇷 France — TVA</option>
+            <option value="es">🇪🇸 Spain — IVA</option>
+            <option value="au">🇦🇺 Australia — GST</option>
+            <option value="nz">🇳🇿 New Zealand — GST</option>
+            <option value="ca">🇨🇦 Canada — GST/HST</option>
+            <option value="sg">🇸🇬 Singapore — GST</option>
+            <option value="jp">🇯🇵 Japan — Consumption tax</option>
+            <option value="custom">🌐 Custom rate</option>
+          </select>
+        </div>
+
+        <div class="rate-chips" id="rateChips" role="group" aria-label="Preset rates for the selected country"></div>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label" for="rateInput">Tax rate <span class="unit">%</span></label>
+            <input id="rateInput" class="input" type="number" inputmode="decimal" min="0" max="100" step="0.001" value="20" aria-describedby="rateNote">
+          </div>
+          <div class="field">
+            <label class="field-label" for="amountInput" id="amountLabel">Amount before tax (net)</label>
+            <div class="money-input">
+              <span class="cur" id="curSymbol" aria-hidden="true">£</span>
+              <input id="amountInput" class="input" type="number" inputmode="decimal" min="0" step="0.01" value="100">
+            </div>
+          </div>
+        </div>
+        <p class="error-msg" id="calcError" role="alert" hidden></p>
+        <p class="rate-note" id="rateNote"></p>
+
+        <div class="result-note" id="resultNote" aria-live="polite">
+          <span class="result-tape" aria-hidden="true"></span>
+          <div class="result-row">
+            <span class="result-k" id="rNetLabel">Net (before tax)</span>
+            <span class="result-v" id="rNet">£100.00</span>
+          </div>
+          <div class="result-row result-tax">
+            <span class="result-k" id="rTaxLabel">VAT · 20%</span>
+            <span class="result-v" id="rTax">£20.00</span>
+          </div>
+          <div class="result-row result-gross">
+            <span class="result-k" id="rGrossLabel">Gross (tax included)</span>
+            <span class="result-v" id="rGross">£120.00</span>
+          </div>
+          <div class="result-formula" id="rFormula">£100.00 + £20.00 (20%) = £120.00</div>
+          <button type="button" class="btn btn-ghost btn-small" id="copyResultBtn">Copy result</button>
+        </div>
+      </div>
+
+      <aside class="card side-note" aria-label="How the maths works">
+        <p class="card-step">Both directions</p>
+        <h2>One formula, two ways</h2>
+        <dl class="formula-list">
+          <div class="formula-box fb-coral">
+            <dt>Add tax</dt>
+            <dd>Tax = Net × rate ÷ 100<br>Gross = Net + Tax</dd>
+          </div>
+          <div class="formula-box fb-teal">
+            <dt>Remove tax</dt>
+            <dd>Net = Gross ÷ (1 + rate ÷ 100)<br>Tax = Gross − Net</dd>
+          </div>
+        </dl>
+        <p class="side-note-copy">Taking tax out is not the same as subtracting the rate from the gross price. £100 plus 20% VAT is £120 (VAT £20). The VAT inside £100, though, is <strong>£16.67</strong> — not £20.</p>
+        <ul class="tip-list">
+          <li>Tax is rounded to the cent per line.</li>
+          <li>Switch country to load its standard, reduced and zero rates.</li>
+          <li>Type any rate in the % box for a custom or historic rate.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="invoice" class="card invoice-card" aria-labelledby="invoice-title">
+      <div class="card-head">
+        <p class="card-step">Step 2 · invoice builder</p>
+        <h2 id="invoice-title">Multi-line invoice builder</h2>
+        <p class="invoice-sub">Uses the country and rate chosen above — <strong id="invoiceRateLabel">United Kingdom · VAT 20%</strong>. Every change is saved automatically in this browser; nothing leaves your device.</p>
+      </div>
+
+      <div class="invoice-meta">
+        <div class="field">
+          <label class="field-label" for="invNo">Invoice no.</label>
+          <input id="invNo" class="input" type="text" value="INV-001" maxlength="24" autocomplete="off">
+        </div>
+        <div class="field">
+          <label class="field-label" for="invDate">Date</label>
+          <input id="invDate" class="input" type="date">
+        </div>
+        <div class="field field-wide">
+          <label class="field-label" for="invTo">Bill to <span class="unit">(optional)</span></label>
+          <input id="invTo" class="input" type="text" placeholder="Client or company name" maxlength="80" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Invoice lines table">
+        <table class="invoice-table">
+          <thead>
+            <tr>
+              <th scope="col" class="col-desc">Description</th>
+              <th scope="col" class="col-qty">Qty</th>
+              <th scope="col" class="col-unit">Unit price (net)</th>
+              <th scope="col" class="col-tax">Tax</th>
+              <th scope="col" class="num-col">Net</th>
+              <th scope="col" class="num-col">Tax amount</th>
+              <th scope="col" class="num-col">Line total</th>
+              <th scope="col"><span class="sr-only">Remove line</span></th>
+            </tr>
+          </thead>
+          <tbody id="invoiceBody"></tbody>
+        </table>
+      </div>
+      <p class="inv-scroll-hint" aria-hidden="true">Swipe the table sideways on a small screen →</p>
+      <button type="button" class="btn btn-soft" id="addLineBtn">+ Add line</button>
+
+      <div class="invoice-foot">
+        <div class="invoice-actions">
+          <button type="button" class="btn btn-primary" id="copyInvoiceBtn">Copy summary</button>
+          <button type="button" class="btn" id="downloadCsvBtn">Download CSV</button>
+          <button type="button" class="btn btn-ghost" id="clearInvoiceBtn">Clear invoice</button>
+        </div>
+        <dl class="invoice-totals" aria-live="polite">
+          <div><dt>Subtotal (net)</dt><dd id="invSubtotal">£0.00</dd></div>
+          <div><dt id="invTaxLabel">VAT · 20%</dt><dd id="invTax">£0.00</dd></div>
+          <div class="grand"><dt>Total</dt><dd id="invTotal">£0.00</dd></div>
+        </dl>
+      </div>
+      <p class="invoice-fine">Tax is rounded per line to the cent. Lines switched to <strong>Exempt</strong> add no tax — for example zero-rated or exempt supplies.</p>
+    </section>
+
+    <section id="rates" class="card rates-card" aria-labelledby="rates-title">
+      <div class="card-head">
+        <p class="card-step">Reference · checked Dec 26, 2026</p>
+        <h2 id="rates-title">2026–2027 GST &amp; VAT rates by country</h2>
+        <p class="rates-sub">Standard, reduced and zero/special rates in force in December 2026, checked against each tax authority on <strong>December 26, 2026</strong>. No EU member state changes its standard rate on January 1, 2027.</p>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="GST and VAT rates by country table">
+        <table class="rates-table">
+          <thead>
+            <tr>
+              <th scope="col">Country</th>
+              <th scope="col">Tax</th>
+              <th scope="col">Standard</th>
+              <th scope="col">Reduced</th>
+              <th scope="col">Notes</th>
+              <th scope="col">Official source</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><span class="flag" aria-hidden="true">🇬🇧</span> United Kingdom</th>
+              <td>VAT</td>
+              <td><b>20%</b></td>
+              <td>5% · 0%</td>
+              <td>Reduced 5% (e.g. children’s car seats, home energy); zero 0% (most food, children’s clothes). Some supplies are exempt.</td>
+              <td><a href="https://www.gov.uk/vat-rates" target="_blank" rel="noopener noreferrer">GOV.UK — VAT rates</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="flag" aria-hidden="true">🇩🇪</span> Germany</th>
+              <td>VAT (USt)</td>
+              <td><b>19%</b></td>
+              <td>7%</td>
+              <td>§ 12 UStG lists the goods and services that qualify for the 7% rate (food, books, most restaurant meals).</td>
+              <td><a href="https://www.gesetze-im-internet.de/ustg_1980/__12.html" target="_blank" rel="noopener noreferrer">UStG § 12 — Steuersätze</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="flag" aria-hidden="true">🇫🇷</span> France</th>
+              <td>TVA</td>
+              <td><b>20%</b></td>
+              <td>10% · 5.5%</td>
+              <td>Special 2.1% for reimbursed medicines, press and similar. The 5.5% rate on gas and electricity subscriptions ended on 1 Aug 2025 (now 20%).</td>
+              <td><a href="https://www.economie.gouv.fr/entreprises/gerer-sa-fiscalite-et-ses-impots/autres-impots-et-taxes/entreprises-ce-que-vous-devez-savoir-sur-la-tva" target="_blank" rel="noopener noreferrer">economie.gouv.fr — TVA</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="flag" aria-hidden="true">🇪🇸</span> Spain</th>
+              <td>IVA</td>
+              <td><b>21%</b></td>
+              <td>10% · 4%</td>
+              <td>General 21%, reduced 10%, super-reduced 4%. The Canary Islands charge IGIC (7%) instead of IVA.</td>
+              <td><a href="https://sede.agenciatributaria.gob.es/Sede/iva/calculo-iva-repercutido-clientes/tipos-impositivos-iva.html" target="_blank" rel="noopener noreferrer">Agencia Tributaria — Tipos de IVA</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="flag" aria-hidden="true">🇦🇺</span> Australia</th>
+              <td>GST</td>
+              <td><b>10%</b></td>
+              <td>—</td>
+              <td>GST is 10% — one-eleventh of the GST-inclusive price. Some food, health, education and exports are GST-free.</td>
+              <td><a href="https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/how-gst-works" target="_blank" rel="noopener noreferrer">ATO — How GST works</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="flag" aria-hidden="true">🇳🇿</span> New Zealand</th>
+              <td>GST</td>
+              <td><b>15%</b></td>
+              <td>—</td>
+              <td>GST is 15%. The GST inside a GST-inclusive price is price × 3 ÷ 23.</td>
+              <td><a href="https://www.ird.govt.nz/gst/charging-gst" target="_blank" rel="noopener noreferrer">IRD — Charging GST</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="flag" aria-hidden="true">🇨🇦</span> Canada</th>
+              <td>GST/HST</td>
+              <td><b>5%</b> GST</td>
+              <td>—</td>
+              <td>Federal GST 5%. Ontario HST 13% · Nova Scotia HST 14% (from 1 Apr 2025) · NB, NL &amp; PE HST 15% · BC &amp; MB 5% + 7% PST · SK 5% + 6% PST · QC 5% + 9.975% QST. Alberta and the territories charge only 5%.</td>
+              <td><a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate.html" target="_blank" rel="noopener noreferrer">CRA — GST/HST rates</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="flag" aria-hidden="true">🇸🇬</span> Singapore</th>
+              <td>GST</td>
+              <td><b>9%</b></td>
+              <td>—</td>
+              <td>9% since 1 Jan 2024. Exports and qualifying international services may be zero-rated; financial services and residential property are exempt.</td>
+              <td><a href="https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/charging-gst-(output-tax)/when-to-charge-goods-and-services-tax-(gst)/prevailing-rate-of-9" target="_blank" rel="noopener noreferrer">IRAS — Prevailing GST rate</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="flag" aria-hidden="true">🇯🇵</span> Japan</th>
+              <td>Consumption tax</td>
+              <td><b>10%</b></td>
+              <td>8% · 1%</td>
+              <td>Reduced 8% for food &amp; beverages (excluding alcohol and dining out) and weekly subscription newspapers. From 1 Apr 2027 to 31 Mar 2029, food &amp; beverages drop to 1% (law passed 14 Dec 2026); dining out and alcohol stay 10%.</td>
+              <td><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6303.htm" target="_blank" rel="noopener noreferrer">NTA — No.6303 消費税率</a> · <a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/zeiritsuhikisage.htm" target="_blank" rel="noopener noreferrer">1% food rate</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="rates-foot">Rates change with budgets and legislation — always confirm the rate that applies to your supply before you invoice. Sources open in a new tab.</p>
+    </section>
+
+    <section id="reverse-charge" class="card rc-card" aria-labelledby="rc-title">
+      <div class="card-head">
+        <p class="card-step">B2B reference</p>
+        <h2 id="rc-title">Reverse charge — when the buyer accounts for the tax</h2>
+        <p class="rc-lead">On a reverse-charge invoice the supplier charges 0% tax and adds a short note. The VAT-registered business buying it reports the tax on its own return — and usually claims the same amount as input tax — so no tax changes hands.</p>
+      </div>
+      <div class="rc-grid">
+        <article class="rc-item rc-eu">
+          <h3><span aria-hidden="true">🇪🇺</span> EU · cross-border B2B services</h3>
+          <p>Under Article 196 of the EU VAT Directive (2006/112/EC), when a VAT-registered business buys services from a supplier in another EU country, the customer accounts for the VAT. The invoice shows 0% VAT and the note “Reverse charge”.</p>
+          <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006L0112" target="_blank" rel="noopener noreferrer">EU VAT Directive 2006/112/EC →</a>
+        </article>
+        <article class="rc-item">
+          <h3><span aria-hidden="true">🇬🇧</span> UK · construction (CIS) &amp; overseas services</h3>
+          <p>The domestic reverse charge applies to most building and construction services supplied between VAT-registered businesses (CIS). VAT on services bought from overseas suppliers is also accounted for by the UK buyer.</p>
+          <a href="https://www.gov.uk/guidance/vat-domestic-reverse-charge-for-building-and-construction-services" target="_blank" rel="noopener noreferrer">GOV.UK — domestic reverse charge →</a>
+        </article>
+        <article class="rc-item">
+          <h3><span aria-hidden="true">🇦🇺</span> Australia · offshore supplies</h3>
+          <p>An Australian GST-registered business may have to reverse charge 10% GST on things (services, intangibles, low-value goods) bought from offshore suppliers when it would not be entitled to a full GST credit.</p>
+          <a href="https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/in-detail/rules-for-specific-transactions/international-transactions/reverse-charge-gst-on-offshore-goods-and-services-purchases" target="_blank" rel="noopener noreferrer">ATO — reverse charge GST →</a>
+        </article>
+        <article class="rc-item">
+          <h3><span aria-hidden="true">🇸🇬</span> Singapore · imported services</h3>
+          <p>Since 1 January 2020, a GST-registered business in Singapore that is not entitled to full input tax credit accounts for GST itself on services bought from overseas suppliers (extended to low-value goods from 1 January 2023).</p>
+          <a href="https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/gst-and-digital-economy/local-businesses" target="_blank" rel="noopener noreferrer">IRAS — reverse charge for B2B imports →</a>
+        </article>
+        <article class="rc-item">
+          <h3><span aria-hidden="true">🇯🇵</span> Japan · B2B digital services from non-residents</h3>
+          <p>Where a non-resident supplies B2B electronic (telecommunications) services to a Japanese business, the Japanese purchaser accounts for consumption tax by reverse charge.</p>
+          <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6509.htm" target="_blank" rel="noopener noreferrer">NTA — No.6509 →</a>
+        </article>
+        <article class="rc-item">
+          <h3><span aria-hidden="true">🇨🇦</span> Canada · no general reverse charge</h3>
+          <p>Canada has no broad VAT reverse charge for services. GST/HST self-assessment rules apply only in specific cases, such as certain imported taxable supplies — check the CRA guidance for your situation.</p>
+          <a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate.html" target="_blank" rel="noopener noreferrer">CRA — which rate to charge →</a>
+        </article>
+        <article class="rc-item rc-note-card">
+          <h3>Invoice note to copy</h3>
+          <p class="rc-quote" id="rcQuote">Reverse charge: VAT/GST to be accounted for by the recipient. Supplier does not charge VAT/GST on this invoice.</p>
+          <button type="button" class="btn btn-ghost btn-small" id="copyRcBtn">Copy note</button>
+        </article>
+      </div>
+      <p class="rc-disclaimer">Reverse charge rules differ by country and by type of supply. This is general reference, not tax advice — confirm with your tax authority or a tax professional before you invoice.</p>
+    </section>
+
+    <section id="faq" class="card faq-card" aria-labelledby="faq-title">
+      <div class="card-head">
+        <p class="card-step">FAQ</p>
+        <h2 id="faq-title">GST &amp; VAT questions, answered</h2>
+      </div>
+      <div class="faq-list" id="faqList">
+        <details>
+          <summary>How do I add GST/VAT to a price?</summary>
+          <p>Multiply the net (pre-tax) price by the rate and add it: tax = net × rate ÷ 100, gross = net + tax. For example, £100 plus 20% UK VAT is £20 VAT and a £120 gross price. TaxTally’s Add tax mode does this as you type and rounds the tax to the cent.</p>
+        </details>
+        <details>
+          <summary>How do I remove GST/VAT from a gross price?</summary>
+          <p>Divide the gross price by 1 + rate ÷ 100 to get the net price, then subtract: net = gross ÷ (1 + rate ÷ 100), tax = gross − net. £120 including 20% VAT is £120 ÷ 1.20 = £100 net and £20 VAT. Don’t subtract 20% of the gross price — that would give £96, not £100.</p>
+        </details>
+        <details>
+          <summary>How do I remove the 15% New Zealand GST or the 10% Australian GST?</summary>
+          <p>The same formula works: divide by 1.15 for 15% NZ GST (the GST inside the price is price × 3 ÷ 23) and by 1.10 for 10% Australian GST (one-eleventh of the GST-inclusive price). Pick New Zealand or Australia in the country preset, switch to Remove tax, and type the price on the shelf.</p>
+        </details>
+        <details>
+          <summary>Which countries and rates does TaxTally include?</summary>
+          <p>Nine jurisdictions: United Kingdom VAT 20% / 5% / 0%; Germany 19% / 7%; France TVA 20% / 10% / 5.5% / 2.1%; Spain IVA 21% / 10% / 4%; Australia GST 10%; New Zealand GST 15%; Canada federal GST 5% plus provincial HST/PST combinations (for example 13% Ontario HST and 14% Nova Scotia HST); Singapore GST 9%; and Japan consumption tax 10% / 8% / 1%. You can also type any custom rate.</p>
+        </details>
+        <details>
+          <summary>How does Canadian GST/HST work by province?</summary>
+          <p>Canada charges a 5% federal GST. Participating provinces replace it with a Harmonized Sales Tax: Ontario 13%, Nova Scotia 14% (since 1 April 2025), and New Brunswick, Newfoundland &amp; Labrador and Prince Edward Island 15%. British Columbia and Manitoba add 7% PST, Saskatchewan 6% PST and Quebec 9.975% QST on top of the 5% GST — the same as combined rates of 12%, 11% and 14.975%. Alberta, Yukon, the Northwest Territories and Nunavut charge only the 5% GST.</p>
+        </details>
+        <details>
+          <summary>What is the 1% Japanese food tax rate from April 2027?</summary>
+          <p>Japan passed a law on 14 December 2026 that cuts the consumption tax on food and beverages to 1% (0.78% national plus 0.22% local) for two years, from 1 April 2027 to 31 March 2029. The scope matches today’s 8% reduced-rate food and beverage items, excluding alcohol and dining out; weekly subscription newspapers stay at 8%, and dining out and alcohol at 10%. TaxTally lists the 1% rate as a Japan preset.</p>
+        </details>
+        <details>
+          <summary>What is a reverse charge invoice (B2B)?</summary>
+          <p>For certain business-to-business supplies — typically cross-border services bought by a VAT-registered business — the supplier does not charge VAT/GST. Instead, the buyer accounts for the tax on its own return and usually reclaims it as input tax, so no tax changes hands. The supplier’s invoice shows 0% and adds a note such as “Reverse charge: VAT/GST to be accounted for by the recipient.” Rules differ by country; see the reverse charge reference above.</p>
+        </details>
+        <details>
+          <summary>Is Singapore GST still 9%?</summary>
+          <p>Yes. Singapore raised GST from 8% to 9% on 1 January 2024, and 9% is still the prevailing rate in December 2026. Exports and qualifying international services can be zero-rated, while financial services and residential property are exempt.</p>
+        </details>
+        <details>
+          <summary>Why is it called VAT in Europe and GST elsewhere?</summary>
+          <p>They are the same kind of tax — a multi-stage tax on consumption collected by registered businesses and passed on to the final customer, with credit for tax paid on business inputs. European countries call it value added tax (VAT, TVA, IVA, USt), while Australia, New Zealand, Canada, Singapore and Japan use goods and services tax (GST) or consumption tax.</p>
+        </details>
+        <details>
+          <summary>How does TaxTally round the tax, and is my data private?</summary>
+          <p>Tax is rounded to the cent per line and the rounded lines are added together, which is how most invoices are prepared. Every calculation runs in your browser: the invoice and settings are saved only to this device’s localStorage and nothing is sent to a server. Results are estimates for planning — not tax or legal advice.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="promo-card" id="promoCard" aria-labelledby="promo-title">
+      <div class="promo-body">
+        <p class="promo-kicker">Our tool · for small stores</p>
+        <h2 id="promo-title">ShopWidget Pack — five small storefront widgets you can drop into any shop</h2>
+        <p class="promo-desc">ShopWidget Pack is our one-time $12 kit of 5 copy-paste storefront widgets — countdown bar, free-shipping bar, sales toast, sticky mobile CTA and review slider — that works on any small store without code.</p>
+        <ul class="promo-bullets">
+          <li>5 copy-paste widgets</li>
+          <li>Works with any store</li>
+          <li>One-time $12</li>
+        </ul>
+        <p class="promo-note">One-time payment · Instant download · Made by Seoul Local Lab</p>
+      </div>
+      <div class="promo-action">
+        <span class="promo-price">$12</span>
+        <a class="btn btn-primary" id="promoLink" href="https://standby76.gumroad.com/l/shop-widgets-pack" target="_blank" rel="noopener">See ShopWidget Pack ($12) <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <p class="disclaimer" id="disclaimer"><strong>Estimate only — not tax advice.</strong> TaxTally is a free calculator for planning and bookkeeping. Rates were checked on <strong>December 26, 2026</strong> against the official tax-authority pages linked above, but tax rules, exemptions and local rates change and may differ for your supply. Confirm the right treatment with your tax authority or a tax professional before you file or invoice.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-brand">TaxTally <span>· Global GST &amp; VAT Calculator</span></p>
+      <p class="footer-note">Add tax · remove tax · multi-line invoice · CSV export · B2B reverse charge reference · Rates verified December 26, 2026</p>
+      <p class="footer-small">Everything is calculated in your browser; nothing you type is sent to a server. · © 2026 TaxTally</p>
+      <div class="a2hs-slot" data-a2hs data-a2hs-lang="en"></div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="config.js"></script>
+  <script src="a2hs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
