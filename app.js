@@ -683,8 +683,20 @@
     copyText(rcQuote ? rcQuote.textContent.trim() : '', 'Reverse charge note copied');
   });
 
+  /* ---------- Analytics (goatcounter) — enabled:true일 때만 ---------- */
+  function initAnalytics() {
+    var a = CFG.analytics && CFG.analytics.goatcounter;
+    if (!a || a.enabled !== true || !a.siteCode) return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.setAttribute('data-goatcounter', 'https://' + a.siteCode + '.goatcounter.com/count');
+    s.src = 'https://gc.zgo.at/count.js';
+    document.head.appendChild(s);
+  }
+
   /* ------------------------------------------------------------------- init */
   function init() {
+    initAnalytics();
     modeAdd.classList.toggle('is-active', state.mode === 'add');
     modeRemove.classList.toggle('is-active', state.mode === 'remove');
     modeAdd.setAttribute('aria-pressed', state.mode === 'add' ? 'true' : 'false');

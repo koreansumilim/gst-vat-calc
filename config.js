@@ -5,9 +5,8 @@
    in app.js (rates, rounding, invoice logic).
 
    1) siteUrl — deploy URL (canonical · og:url · share text)
-   2) analytics.goatcounter — visitor stats slot
-      · kept enabled:false, siteCode:'' → zero external requests
-      · stays OFF until the owner confirms the GoatCounter setup
+   2) analytics.goatcounter — visitor stats slot (GoatCounter, cookie-less, private dashboard)
+      · enabled:true · siteCode:'koreansumilim' with owner approval (2026-12-26)
    3) promoCard — our own product card at the bottom (English tool: own product
       only — no marketplace banners and no third-party affiliate links)
    4) No shopping-network or marketplace banners on English tools (team policy)
@@ -21,11 +20,11 @@ window.TAXTALLY_CONFIG = {
   /* deploy URL */
   siteUrl: 'https://koreansumilim.github.io/gst-vat-calc/',
 
-  /* visitor analytics slot — do not enable before owner approval */
+  /* visitor analytics slot — enabled 2026-12-26 with owner approval (cookie-less, private dashboard) */
   analytics: {
     goatcounter: {
-      enabled: false,
-      siteCode: ''
+      enabled: true,
+      siteCode: 'koreansumilim'
     }
   },
 

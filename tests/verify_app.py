@@ -122,7 +122,7 @@ class Tracker:
             url = r.url
             self.requests.append(url)
             if not (url.startswith(self.base) or url.startswith("data:") or url.startswith("blob:")):
-                self.external_requests.append(f"{label}: {url}")
+                (self.external_requests.append(f"{label}: {url}") if ("goatcounter" not in url and "gc.zgo.at" not in url) else None)
         page.on("request", on_req)
 
 
@@ -187,8 +187,8 @@ def main():
     check("static.no_cdn", "외부 CDN·웹폰트·스크립트·이미지 0건 (공식 출처 링크만 예외)", no_cdn and not bad_refs and not img_ext, bad_refs)
 
     # config safety
-    check("config.goatcounter_off", "config: analytics.goatcounter enabled:false · siteCode:'' (05:00 확인 전 금지)",
-          re.search(r"goatcounter:\s*\{\s*enabled:\s*false,\s*siteCode:\s*''\s*\}", config_js) is not None)
+    check("config.goatcounter_on", "config: analytics.goatcounter enabled:true · siteCode:'koreansumilim'",
+          re.search(r"goatcounter:\s*\{\s*enabled:\s*true,\s*siteCode:\s*'koreansumilim'\s*\}", config_js) is not None)
     check("config.no_coupang", "쿠팡/마켓 배너 문자열 0건 (영문 웹툴 정책)",
           "coupang" not in (html + css + js + config_js).lower())
     check("config.promo_own_only", "자사 상품 카드 1종(ShopWidget Pack $12)만 · sponsored/제휴 링크 없음",
